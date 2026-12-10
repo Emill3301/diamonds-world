@@ -1,0 +1,22 @@
+Diamonds World SMP — обновление сайта
+
+ЗАГРУЗИТЬ В КОРЕНЬ РЕПОЗИТОРИЯ (рядом с README.md):
+- index.html      (заменить существующий файл)
+- bosses.html     (новая статья)
+- favicon.png     (новая иконка сайта)
+- robots.txt      (заменить существующий файл)
+- sitemap.xml     (заменить существующий файл)
+
+НЕ УДАЛЯТЬ существующее изображение:
+Winter DW SMP Minecraft Logo.png
+Новые HTML-страницы уже ссылаются на него по его настоящему имени.
+
+После загрузки нажать Commit changes и дождаться публикации GitHub Pages.
+Затем проверить:
+https://emill3301.github.io/diamonds-world/
+https://emill3301.github.io/diamonds-world/bosses.html
+https://emill3301.github.io/diamonds-world/favicon.png
+https://emill3301.github.io/diamonds-world/sitemap.xml
+
+В Google Search Console после публикации отправить обновлённый sitemap.xml и отдельно запросить индексирование главной страницы и bosses.html.
+В Bing Webmaster Tools отправить обновлённый sitemap и проверить оба URL через URL Inspection.
