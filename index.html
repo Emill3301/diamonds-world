@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Diamonds World SMP — Minecraft Java Edition 26.1.2. Исследуй мир, развивайся, сражайся с боссами и участвуй в PvP. Подключайся: dwsmp.duckdns.org">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Diamonds World SMP — Minecraft сервер">
+  <meta property="og:description" content="Minecraft Java Edition 26.1.2. Боссы, PvP и развитие в мире Diamonds World.">
+  <title>Diamonds World SMP — Minecraft сервер 26.1.2</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0c0d10;
+      --panel: #15171c;
+      --panel-2: #1b1e24;
+      --text: #f5f2ea;
+      --muted: #aaa7a0;
+      --gold: #f3b443;
+      --gold-bright: #ffd477;
+      --line: rgba(255, 197, 91, .18);
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 50% -20%, rgba(243, 180, 67, .13), transparent 48%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      background: rgba(12,13,16,.82);
+      backdrop-filter: blur(14px);
+    }
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-mark {
+      width: 42px; height: 42px; object-fit: contain;
+      filter: drop-shadow(0 0 12px rgba(67,160,255,.24));
+    }
+    .brand-name { font-weight: 850; letter-spacing: .09em; font-size: .88rem; white-space: nowrap; }
+    .brand-name span { color: var(--gold); }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: #c6c2b9; font-size: .92rem; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover { color: var(--gold-bright); }
+    .nav-cta {
+      padding: 10px 17px; border: 1px solid var(--line); border-radius: 999px;
+      color: var(--gold-bright); font-weight: 750; font-size: .88rem;
+      transition: background .2s ease, border-color .2s ease;
+    }
+    .nav-cta:hover { background: rgba(243,180,67,.1); border-color: rgba(255,212,119,.5); }
+
+    .hero {
+      min-height: 660px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 76px 0 92px;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .hero::before, .hero::after {
+      content: ""; position: absolute; z-index: -1; pointer-events: none; border-radius: 50%;
+      filter: blur(2px);
+    }
+    .hero::before {
+      width: 520px; height: 520px; top: 30px; left: 50%; transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(47,126,207,.15), transparent 67%);
+    }
+    .hero::after {
+      width: 700px; height: 260px; bottom: -180px; left: 50%; transform: translateX(-50%);
+      background: radial-gradient(ellipse, rgba(243,180,67,.15), transparent 70%);
+    }
+    .hero-inner { width: min(820px, 100%); }
+    .logo-wrap { width: min(410px, 82vw); margin: 0 auto 18px; }
+    .hero-logo {
+      display: block; width: 100%; height: auto; object-fit: contain;
+      filter: drop-shadow(0 18px 34px rgba(0,0,0,.42));
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 7px 13px; border: 1px solid rgba(255,197,91,.25); border-radius: 999px;
+      color: var(--gold-bright); background: rgba(243,180,67,.07);
+      font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px var(--gold); }
+    h1 { margin: 20px 0 12px; font-size: clamp(2.2rem, 6vw, 4.65rem); line-height: 1.04; letter-spacing: -.055em; font-weight: 900; }
+    h1 span { color: var(--gold); }
+    .hero-copy { max-width: 650px; margin: 0 auto; color: var(--muted); font-size: clamp(1rem, 2vw, 1.15rem); }
+    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 52px; padding: 0 23px; border-radius: 12px; cursor: pointer;
+      border: 1px solid transparent; font-weight: 850; transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary {
+      color: #1a1409; background: linear-gradient(135deg, #ffd477, #eaa12e);
+      box-shadow: 0 9px 28px rgba(231,158,43,.2);
+    }
+    .button-primary:hover { box-shadow: 0 12px 34px rgba(231,158,43,.3); }
+    .button-secondary { color: var(--text); background: rgba(255,255,255,.035); border-color: rgba(255,255,255,.12); }
+    .server-meta { margin-top: 18px; color: #85837e; font-size: .88rem; }
+    .server-meta strong { color: #d9d4c9; font-weight: 700; }
+
+    .section { padding: 82px 0; }
+    .section-heading { max-width: 680px; margin: 0 auto 36px; text-align: center; }
+    .section-kicker { color: var(--gold); font-size: .76rem; font-weight: 850; letter-spacing: .18em; text-transform: uppercase; }
+    h2 { margin: 9px 0 10px; font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.12; letter-spacing: -.04em; }
+    .section-heading p { margin: 0; color: var(--muted); }
+    .feature-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .feature-card {
+      min-height: 230px; padding: 24px; border: 1px solid rgba(255,255,255,.075); border-radius: 18px;
+      background: linear-gradient(155deg, rgba(255,255,255,.045), rgba(255,255,255,.015));
+      transition: transform .22s ease, border-color .22s ease, background .22s ease;
+    }
+    .feature-card:hover { transform: translateY(-5px); border-color: rgba(243,180,67,.35); background: linear-gradient(155deg, rgba(243,180,67,.08), rgba(255,255,255,.015)); }
+    .feature-icon {
+      display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 19px;
+      border: 1px solid rgba(243,180,67,.2); border-radius: 14px; background: rgba(243,180,67,.08);
+      color: var(--gold-bright); font-size: 1.35rem;
+    }
+    .feature-card h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    .feature-card p { margin: 0; color: var(--muted); font-size: .92rem; }
+
+    .join-section { padding: 20px 0 100px; }
+    .join-panel {
+      position: relative; overflow: hidden; padding: clamp(28px, 5vw, 54px);
+      border: 1px solid rgba(243,180,67,.23); border-radius: 24px;
+      background: radial-gradient(ellipse at 100% 0%, rgba(243,180,67,.14), transparent 45%), #15171c;
+      text-align: center;
+    }
+    .join-panel h2 { margin-top: 0; }
+    .join-panel p { color: var(--muted); margin: 0 auto 23px; max-width: 580px; }
+    .ip-box {
+      display: inline-flex; align-items: center; gap: 14px; max-width: 100%;
+      padding: 10px 12px 10px 20px; border: 1px solid rgba(255,255,255,.13); border-radius: 14px;
+      background: rgba(0,0,0,.24);
+    }
+    .ip-address { font: 750 clamp(.95rem, 2.5vw, 1.15rem)/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .02em; overflow-wrap: anywhere; }
+    .copy-button {
+      flex: 0 0 auto; padding: 10px 14px; border: 0; border-radius: 9px;
+      background: var(--gold); color: #1b150b; font-size: .85rem; font-weight: 850; cursor: pointer;
+    }
+    .copy-button:hover { background: var(--gold-bright); }
+    .copy-status { min-height: 24px; margin-top: 12px; color: var(--gold-bright); font-size: .87rem; }
+
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: step; }
+    .step {
+      padding: 22px; border-radius: 16px; background: var(--panel);
+      border: 1px solid rgba(255,255,255,.07); counter-increment: step;
+    }
+    .step::before { content: "0" counter(step); display: block; margin-bottom: 14px; color: var(--gold); font-size: .8rem; font-weight: 900; letter-spacing: .14em; }
+    .step h3 { margin: 0 0 7px; font-size: 1rem; }
+    .step p { margin: 0; color: var(--muted); font-size: .9rem; }
+
+    footer { border-top: 1px solid rgba(255,255,255,.07); padding: 25px 0; color: #817f79; font-size: .85rem; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .footer-brand { color: #d8d1c5; font-weight: 850; letter-spacing: .08em; }
+    .footer-brand span { color: var(--gold); }
+
+    @media (max-width: 900px) {
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .container { width: min(var(--max), calc(100% - 30px)); }
+      .nav { min-height: 66px; }
+      .nav-links { gap: 13px; font-size: .82rem; }
+      .nav-links a:nth-child(2) { display: none; }
+      .nav-cta { padding: 8px 11px; font-size: .8rem; }
+      .brand-name { font-size: .75rem; }
+      .brand-mark { width: 34px; height: 34px; }
+      .hero { min-height: 590px; padding: 58px 0 72px; }
+      .logo-wrap { width: min(330px, 80vw); }
+      .section { padding: 64px 0; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .feature-card { min-height: 0; }
+      .steps { grid-template-columns: 1fr; }
+      .ip-box { width: 100%; justify-content: space-between; padding-left: 13px; gap: 8px; }
+      .copy-button { padding: 10px 11px; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Diamonds World SMP — главная">
+        <img class="brand-mark" src="logo.png" alt="Логотип Diamonds World SMP">
+        <span class="brand-name">DIAMONDS <span>WORLD</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="#features">Возможности</a>
+        <a href="#how-to-join">Как начать</a>
+        <a class="nav-cta" href="#join">Подключиться</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="logo-wrap">
+          <img class="hero-logo" src="logo.png" alt="Diamonds World SMP">
+        </div>
+        <div class="eyebrow">Minecraft Java Edition · 26.1.2</div>
+        <h1>ТВОЙ МИР. <span>ТВОЯ ИСТОРИЯ.</span></h1>
+        <p class="hero-copy">Diamonds World SMP — Minecraft-сервер, где можно исследовать мир, развиваться, сражаться с боссами и проверять свои силы в PvP.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#join">Играть на сервере <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href="#features">О сервере</a>
+        </div>
+        <div class="server-meta">Адрес сервера: <strong>dwsmp.duckdns.org</strong></div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">Diamonds World SMP</div>
+          <h2>Больше, чем обычное выживание</h2>
+          <p>Развивайся в своём темпе, исследуй возможности мира и выбирай собственный путь.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">✦</div>
+            <h3>SMP-выживание</h3>
+            <p>Исследуй мир, собирай ресурсы, обустраивай территорию и создавай собственную историю.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">◈</div>
+            <h3>Экономика</h3>
+            <p>Развивайся, распоряжайся игровыми ресурсами и участвуй в жизни игрового мира.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">♜</div>
+            <h3>Босс-арена</h3>
+            <p>Испытай свои навыки в сражениях с боссами и стремись получить награды за победы.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">⚔</div>
+            <h3>PvP-арена</h3>
+            <p>Сразись с другими игроками и проверь свои боевые навыки на арене.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="join-section" id="join">
+      <div class="container">
+        <div class="join-panel">
+          <div class="section-kicker">Присоединяйся</div>
+          <h2>Увидимся в игре</h2>
+          <p>Скопируй адрес сервера и добавь его в список многопользовательской игры Minecraft Java Edition.</p>
+          <div class="ip-box">
+            <span class="ip-address" id="server-ip">dwsmp.duckdns.org</span>
+            <button class="copy-button" id="copy-ip" type="button">Копировать IP</button>
+          </div>
+          <div class="copy-status" id="copy-status" role="status" aria-live="polite"></div>
+          <div class="server-meta">Версия: <strong>Java Edition 26.1.2</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how-to-join">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">Начни играть</div>
+          <h2>Как подключиться</h2>
+          <p>Для входа понадобится Minecraft Java Edition версии 26.1.2.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <h3>Запусти Minecraft</h3>
+            <p>Открой Minecraft Java Edition и выбери версию 26.1.2.</p>
+          </article>
+          <article class="step">
+            <h3>Добавь сервер</h3>
+            <p>Перейди в «Сетевая игра», нажми «Добавить сервер» и вставь адрес dwsmp.duckdns.org.</p>
+          </article>
+          <article class="step">
+            <h3>Подключись</h3>
+            <p>Сохрани сервер в списке и нажми «Подключиться».</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-brand">DIAMONDS <span>WORLD</span> SMP</div>
+      <div>Minecraft Java Edition 26.1.2 · Не является официальным продуктом Mojang или Microsoft.</div>
+    </div>
+  </footer>
+
+  <script>
+    const copyButton = document.getElementById('copy-ip');
+    const serverIp = document.getElementById('server-ip').textContent.trim();
+    const copyStatus = document.getElementById('copy-status');
+
+    copyButton.addEventListener('click', async () => {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(serverIp);
+        } else {
+          const temporaryInput = document.createElement('textarea');
+          temporaryInput.value = serverIp;
+          temporaryInput.setAttribute('readonly', '');
+          temporaryInput.style.position = 'absolute';
+          temporaryInput.style.left = '-9999px';
+          document.body.appendChild(temporaryInput);
+          temporaryInput.select();
+          const copied = document.execCommand('copy');
+          temporaryInput.remove();
+          if (!copied) throw new Error('Copy command failed');
+        }
+        copyStatus.textContent = 'IP-адрес скопирован.';
+        copyButton.textContent = 'Скопировано';
+        window.setTimeout(() => { copyButton.textContent = 'Копировать IP'; }, 1800);
+      } catch (error) {
+        copyStatus.textContent = 'Не удалось скопировать автоматически. Выдели IP и скопируй его вручную.';
+      }
+    });
+  </script>
+</body>
+</html>
